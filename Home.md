@@ -4,4 +4,4 @@ This is the wiki for the APRIORICS project. Its goal is to introduce the project
 
 ***
 
-Project presentation
+[Project presentation](Project presentation)
