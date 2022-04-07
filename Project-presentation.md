@@ -19,4 +19,10 @@ This project aims at covering the main weaknesses of both automated diagnosis an
 * P40/ColIV: basal membranes
 * PHH3: cell mitosis
 
-With these markers, we produced paired images, one using standard Hematoxyilin and Eosin (H&E) staining, one being restained using an IHC technique. On the IHC slide, marked tissue appears in brown (with red added for double markers).
+With these markers, we produced paired images, one using standard Hematoxyilin and Eosin (H&E) staining, one being restained using an IHC technique. On the IHC slide, tissue is marked using DAB stain which appears in brown (coupled with a red stain for double markers). This makes it easy to extract binary segmentation masks from these IHC with a simple threshold on DAB values. However, these masks do not directly fit the corresponding H&E slide as the use of IHC on the tissue slide and the following scan can create deformations. It is therefore needed to register the IHC image with the corresponding H&E in order to have an exact pairing between H&E image and segmentation mask.
+
+![HE](https://user-images.githubusercontent.com/22182892/162136858-d08f81dd-1707-4aaf-bf8f-89011e38b5e4.jpg) | ![IHC](https://user-images.githubusercontent.com/22182892/162136798-fc0846c3-5348-477b-8842-77d327c57974.jpg) | ![mask](https://user-images.githubusercontent.com/22182892/162136843-4361b756-44c7-45d3-bf39-29eb5bc1d07c.png)
+:---: | :---: | :---:
+Original H&E image | Registered IHC (AE1AE3) image | Extracted mask
+
+Once all H&E/masks pairs are created, they form multiple binary segmentation datasets (one for each IHC technique) which can then be used to train supervised DL models. These models should be able to detect the biological structures marked by the corresponding IHC so that it is no longer needed in future work. Knowing that these structures are the baseline for a pathologist's diagnosis, it is probable that extracting features from them to feed into explainable ML algorithms (like XGBoost) should provide us with reliable and transparent predictions.
