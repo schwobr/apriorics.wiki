@@ -5,3 +5,4 @@ This is the wiki for the APRIORICS project. Its goal is to introduce the project
 ***
 ## Table of contents
 [[Project presentation|Project presentation]]
+[[Mask extraction|Mask extraction]]
